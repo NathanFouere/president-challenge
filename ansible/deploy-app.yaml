@@ -1,6 +1,0 @@
-- name: Deploy the application
-  hosts: server
-  roles:
-    - deploy-app
-  vars_files:
-    - vault.yml
