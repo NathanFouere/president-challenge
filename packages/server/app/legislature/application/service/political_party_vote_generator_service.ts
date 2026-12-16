@@ -3,7 +3,8 @@ import type LawVoteResults from '#law/domain/model/law_vote_results';
 import type { LegislatureType } from '#legislature/domain/models/legislature_type';
 import type LawVotesPercentagePerPoliticalAffiliation
   from '#law/domain/model/law_votes_percentage_per_political_affiliation';
-import { aPoliticalPartyVoteForLaw } from '#legislature/application/builders/political_party_vote_for_law_builder';
+// eslint-disable-next-line @typescript-eslint/consistent-type-imports
+import PoliticalPartyVoteForLawFactory from '#legislature/application/factory/political_party_vote_for_law_factory';
 // eslint-disable-next-line @typescript-eslint/consistent-type-imports
 import {
   IPoliticalPartyVoteForLawRepository,
@@ -20,6 +21,7 @@ import GetPoliticalPartyPerAffiliationInGameQuery
 @inject()
 export default class PoliticalPartyVoteGeneratorService {
   constructor(
+    private readonly politicalPartyVoteForLawFactory: PoliticalPartyVoteForLawFactory,
     private readonly politicalPartyVotesForLawRepository: IPoliticalPartyVoteForLawRepository,
     private readonly getPoliticalPartyPerAffiliationInGameQueryHandler: IGetPoliticalPartyPerAffiliationInGameQueryHandler,
   ) {
@@ -43,11 +45,6 @@ export default class PoliticalPartyVoteGeneratorService {
       new GetPoliticalPartyPerAffiliationInGameQuery(gameId, lawVotesPercentagePerPoliticalParty.politicalAffiliation),
     );
 
-    return aPoliticalPartyVoteForLaw()
-      .withPoliticalPartyId(politicalParty.id)
-      .withLawVoteResultsId(lawVoteResults.id)
-      .withVotesFor(politicalParty.getVotesInFavorOfLaw(lawVotesPercentagePerPoliticalParty, legislatureType))
-      .withVotesAgainst(politicalParty.getVotesAgainstLaw(lawVotesPercentagePerPoliticalParty, legislatureType))
-      .build();
+    return this.politicalPartyVoteForLawFactory.create(politicalParty, lawVoteResults, lawVotesPercentagePerPoliticalParty, legislatureType);
   }
 }

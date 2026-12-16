@@ -4,7 +4,6 @@ import Game from '#game/domain/models/game';
 import Budget from '#budget/domain/model/budget';
 import StateEconomicalSituationPerTurn from '#state/domain/model/state_economical_situation_per_turn';
 import Tax from '#tax/domain/model/tax';
-import { aStateFinancialFlow } from '#state/application/builder/state_financial_flow_builder';
 import StateFinancialFlow from '#state/domain/model/state_financial_flow';
 import type Sector from '#sector/domain/model/sector';
 import StateDefinition from '#state/domain/model/state_definition';
@@ -61,24 +60,13 @@ export default class State extends TimeStampedModel {
     this.economicalSituation = newEconomicalSituation;
   }
 
-  public applyBudgets(turn: number): StateFinancialFlow[] {
+  public applyBudgetsCost(): void {
     let totalBudgetsCosts = 0;
-    const financialFlows = [];
     for (const budget of this.budgets) {
       totalBudgetsCosts -= budget.level;
-      financialFlows.push(aStateFinancialFlow()
-        .withAmount(-budget.level)
-        .withTurn(turn)
-        .withColor(budget.definition.color)
-        .withName(budget.definition.name)
-        .withStateId(this.id)
-        .build(),
-      );
     }
 
     this.addToEconomicalSituation(totalBudgetsCosts);
-
-    return financialFlows;
   }
 
   public generateRevenueFromSectors(sectors: Sector[]): number {

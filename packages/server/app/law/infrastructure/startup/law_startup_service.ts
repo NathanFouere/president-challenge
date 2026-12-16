@@ -1,7 +1,8 @@
 import { inject } from '@adonisjs/core';
 import type { StartupProcessorStep } from '#common/startup/startup_processor_step';
 
-import { aLaw } from '#law/application/builder/game_law_builder';
+// eslint-disable-next-line @typescript-eslint/consistent-type-imports
+import LawFactory from '#law/application/factory/law_factory';
 // eslint-disable-next-line @typescript-eslint/consistent-type-imports
 import SocialClassHappinessLawEffectService
   from '#law/application/service/law-effect/social_class_happiness_law_effect_service';
@@ -21,6 +22,7 @@ import GetLawDefinitionsByGameDefinitionQuery from '#law/application/query/get_l
 @inject()
 export default class LawStartupService implements StartupProcessorStep {
   constructor(
+    private readonly lawFactory: LawFactory,
     private readonly applySocialClassesHappinessEffects: SocialClassHappinessLawEffectService,
     private readonly applyPoliticalPartiesHappinessEffects: ApplyPoliticalPartiesHappinessLawEffectService,
     private readonly getLawByGameQueryHandler: IGetLawByGameQueryHandler,
@@ -35,13 +37,7 @@ export default class LawStartupService implements StartupProcessorStep {
     );
     const laws = [];
     for (const lawDefinition of lawDefinitions) {
-      const law
-        = aLaw()
-          .withGameId(gameId)
-          .withLawDefinitionId(lawDefinition.id)
-          .withVoted(lawDefinition.votedByDefault)
-          .build();
-      laws.push(law);
+      laws.push(this.lawFactory.createFromDefinition(lawDefinition, gameId));
     }
     await this.lawRepository.saveMany(laws);
 
