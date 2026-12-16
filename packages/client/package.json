@@ -11,16 +11,13 @@
     "postinstall": "nuxt prepare",
     "lint:fix": "eslint .",
     "lint:check": "eslint . --fix --quiet",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "nuxt typecheck",
     "start": "node .output/server/index.mjs"
   },
   "dependencies": {
     "@adonisjs/transmit-client": "^1.0.0",
     "@iconify-json/heroicons": "^1.2.3",
-    "@nuxt/fonts": "^0.10.3",
-    "@nuxt/types": "^2.18.1",
     "@nuxt/ui": "^4.13.2",
-    "@nuxt/ui-pro": "^1.5.0",
     "@peculiar/webcrypto": "^1.5.0",
     "@president-challenge/shared": "workspace:*",
     "inversify": "^6.1.4",
@@ -28,7 +25,6 @@
     "reflect-metadata": "^0.2.2",
     "tailwindcss": "^4",
     "vue": "^3.5.47",
-    "vue-router": "latest",
     "zod": "^3.0.0"
   },
   "devDependencies": {

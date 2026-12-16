@@ -73,7 +73,7 @@
     "@types/luxon": "^3.4.2",
     "@types/node": "^24.19.5",
     "c8": "^10.1.3",
-    "eslint": "^9.39.4",
+    "eslint": "^10.17.0",
     "hot-hook": "^1.1.0",
     "prettier": "^3.10.3",
     "typescript": "~5.9.3",
