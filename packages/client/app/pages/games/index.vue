@@ -35,12 +35,13 @@ onMounted(async () => {
   >
     <UTooltip
       v-if="gamePresenter.hasMaxGames()"
-      class="float-end"
       text="Maximum number of games reached (3)"
     >
-      <CreateGameModal
-        disabled
-      />
+      <div class="float-end">
+        <CreateGameModal
+          disabled
+        />
+      </div>
     </UTooltip>
     <CreateGameModal
       v-else

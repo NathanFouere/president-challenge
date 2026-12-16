@@ -30,39 +30,41 @@ watch(
     @click="isOpen = true"
   />
 
-  <UModal v-model="isOpen">
-    <UCard
-      v-if="budgetPresenter.budgetStore.isGettingBudget"
-    >
-      <USkeleton class="h-24 w-full mb-4" />
-    </UCard>
-    <UCard v-else>
-      <template #header>
-        <div class="flex justify-between items-center">
-          <p>
-            <USkeleton
-              v-if="budgetPresenter.budgetStore.isGettingBudget"
-              class="h-6 w-40"
+  <UModal v-model:open="isOpen">
+    <template #content>
+      <UCard
+        v-if="budgetPresenter.budgetStore.isGettingBudget"
+      >
+        <USkeleton class="h-24 w-full mb-4" />
+      </UCard>
+      <UCard v-else>
+        <template #header>
+          <div class="flex justify-between items-center">
+            <p>
+              <USkeleton
+                v-if="budgetPresenter.budgetStore.isGettingBudget"
+                class="h-6 w-40"
+              />
+              <span v-else>{{ budgetPresenter.budgetStore.requireBudget.name }}</span>
+            </p>
+            <UIcon
+              name="i-heroicons-x-mark"
+              @click="isOpen = false"
             />
-            <span v-else>{{ budgetPresenter.budgetStore.requireBudget.name }}</span>
-          </p>
-          <UIcon
-            name="i-heroicons-x-mark"
-            @click="isOpen = false"
-          />
-        </div>
-      </template>
+          </div>
+        </template>
 
-      <LicensedFileComponent
-        :licensed-file="budgetPresenter.budgetStore.requireBudget.licensedFile"
-        :loading="budgetPresenter.budgetStore.isGettingBudget"
-      />
-      <p>Description : {{ budgetPresenter.budgetStore.requireBudget.description }}</p>
-      <p>
-        Level : <span :style="`color: ${budgetPresenter.budgetStore.requireBudget.level.color}`">{{ budgetPresenter.budgetStore.requireBudget.level.name }}</span>
-      </p>
-      <p>Cost : {{ budgetPresenter.budgetStore.requireBudget.cost }}</p>
-      <LineChartComponent :data="budgetPresenter.budgetStore.requireBudget.costPerMonthChartData" />
-    </UCard>
-  </umodal>
+        <LicensedFileComponent
+          :licensed-file="budgetPresenter.budgetStore.requireBudget.licensedFile"
+          :loading="budgetPresenter.budgetStore.isGettingBudget"
+        />
+        <p>Description : {{ budgetPresenter.budgetStore.requireBudget.description }}</p>
+        <p>
+          Level : <span :style="`color: ${budgetPresenter.budgetStore.requireBudget.level.color}`">{{ budgetPresenter.budgetStore.requireBudget.level.name }}</span>
+        </p>
+        <p>Cost : {{ budgetPresenter.budgetStore.requireBudget.cost }}</p>
+        <LineChartComponent :data="budgetPresenter.budgetStore.requireBudget.costPerMonthChartData" />
+      </UCard>
+    </template>
+  </UModal>
 </template>

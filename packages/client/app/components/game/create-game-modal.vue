@@ -28,28 +28,30 @@ watch(
   />
 
   <UModal
-    v-model="isOpen"
-    :ui="{ width: 'md:max-w-4xl' }"
+    v-model:open="isOpen"
+    :ui="{ content: 'sm:max-w-4xl' }"
   >
-    <UCard>
-      <template #header>
-        <div class="flex justify-between items-center">
-          Choose a scenario
-          <UIcon
-            name="i-heroicons-x-mark"
-            @click="isOpen = false"
+    <template #content>
+      <UCard>
+        <template #header>
+          <div class="flex justify-between items-center">
+            Choose a scenario
+            <UIcon
+              name="i-heroicons-x-mark"
+              @click="isOpen = false"
+            />
+          </div>
+        </template>
+        <template #default>
+          <game-definition-component
+            v-for="(gameDefinition) in gamePresenter.gameDefinitionStore.getGameDefinitions"
+            :key="gameDefinition.identifier"
+            class="mb-5"
+            :game-definition="gameDefinition"
+            @create-game="isOpen = false"
           />
-        </div>
-      </template>
-      <template #default>
-        <game-definition-component
-          v-for="(gameDefinition) in gamePresenter.gameDefinitionStore.getGameDefinitions"
-          :key="gameDefinition.identifier"
-          class="mb-5"
-          :game-definition="gameDefinition"
-          @create-game="isOpen = false"
-        />
-      </template>
-    </UCard>
+        </template>
+      </UCard>
+    </template>
   </UModal>
 </template>

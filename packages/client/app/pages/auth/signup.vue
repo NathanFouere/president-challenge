@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { FormError, FormSubmitEvent } from '@nuxt/ui';
 import container from '../../../config/container';
 import type { AuthPresenter } from '../../presenters/auth.presenter';
 import { COMMON_DEPENDANCY_TYPES } from '../../../config/common.types';
@@ -35,15 +36,15 @@ interface IForm {
 }
 
 const validate = (state: IForm) => {
-  const errors = [];
-  if (!state.fullName) errors.push({ path: 'name', message: 'Name is required' });
-  if (!state.email) errors.push({ path: 'email', message: 'Email is required' });
-  if (!state.password) errors.push({ path: 'password', message: 'Password is required' });
+  const errors: FormError[] = [];
+  if (!state.fullName) errors.push({ name: 'fullName', message: 'Name is required' });
+  if (!state.email) errors.push({ name: 'email', message: 'Email is required' });
+  if (!state.password) errors.push({ name: 'password', message: 'Password is required' });
   return errors;
 };
 
-async function onSubmit(data: IForm) {
-  await authPresenter.signup(data.email, data.fullName, data.password);
+async function onSubmit(event: FormSubmitEvent<IForm>) {
+  await authPresenter.signup(event.data.email, event.data.fullName, event.data.password);
 }
 </script>
 
@@ -54,8 +55,8 @@ async function onSubmit(data: IForm) {
         :fields="fields"
         :validate="validate"
         title="Create an account"
-        :ui="{ base: 'text-center', footer: 'text-center' }"
-        :submit-button="{ label: 'Create account' }"
+        :ui="{ header: 'text-center', footer: 'text-center' }"
+        :submit="{ label: 'Create account' }"
         :loading="authPresenter.signupStore.getIsRegistering"
         @submit="onSubmit"
       >
@@ -74,7 +75,7 @@ async function onSubmit(data: IForm) {
           #validation
         >
           <UAlert
-            color="red"
+            color="error"
             icon="i-heroicons-information-circle-20-solid"
             :title="authPresenter.signupStore.getError"
           />

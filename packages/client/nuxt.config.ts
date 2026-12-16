@@ -7,12 +7,11 @@ import { config } from 'dotenv';
 config({ path: resolve(process.cwd(), '.env.local') });
 
 export default defineNuxtConfig({
-  extends: ['@nuxt/ui-pro'],
+  // @nuxt/ui also registers @nuxt/icon, @nuxt/fonts and @nuxtjs/color-mode
   modules: [
     '@nuxt/ui',
     '@pinia/nuxt',
     'pinia-plugin-persistedstate/nuxt',
-    '@nuxt/fonts',
   ],
   plugins: [
     '~/plugins/api.ts',
@@ -23,26 +22,14 @@ export default defineNuxtConfig({
   ],
   ssr: false,
   devtools: { enabled: true },
-  ui: {
-    global: true,
-  },
+  css: ['~/assets/css/main.css'],
   runtimeConfig: {
     public: {
       baseURLProxyServer: process.env.NUXT_PUBLIC_BASE_URL_PROXY_SERVER,
     },
   },
-  build: {
-    transpile: ['@nuxt/ui'],
-  },
-  future: {
-    compatibilityVersion: 4,
-  },
   experimental: {
     sharedPrerenderData: false,
-    compileTemplate: true,
-    resetAsyncDataToUndefined: true,
-    templateUtils: true,
-    relativeWatchPaths: true,
     defaults: {
       useAsyncData: {
         deep: true,
@@ -51,15 +38,11 @@ export default defineNuxtConfig({
   },
   compatibilityDate: '2024-04-03',
   vite: {
-    esbuild: {
-      tsconfigRaw: {
-        compilerOptions: {
-          experimentalDecorators: true,
-        },
+    // Vite 8 transpiles with oxc: keep legacy (experimental) decorators for inversify
+    oxc: {
+      decorator: {
+        legacy: true,
       },
     },
-  },
-  uiPro: {
-    license: process.env.NUXT_UI_PRO_LICENSE,
   },
 });

@@ -1,11 +1,7 @@
 <template>
-  <NuxtLayout>
-    <NuxtPage />
-  </NuxtLayout>
+  <UApp>
+    <NuxtLayout>
+      <NuxtPage />
+    </NuxtLayout>
+  </UApp>
 </template>
-
-<style>
-  body {
-    font-family: 'Libre Baskerville', sans-serif;
-  }
-</style>

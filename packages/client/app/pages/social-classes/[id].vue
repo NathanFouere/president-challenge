@@ -41,7 +41,7 @@ onMounted(async () => {
       Description : {{ socialClassPresenter.socialClassStore.requireSocialClass.description }}
     </p>
 
-    <UDivider class="sticky pt-10 pb-10" />
+    <USeparator class="sticky pt-10 pb-10" />
 
     <h1 class="font-bold">
       Economical situation
@@ -54,7 +54,7 @@ onMounted(async () => {
       :financial-flows-chart-datas="socialClassPresenter.socialClassStore.requireSocialClass.financialFlowDatas"
     />
 
-    <UDivider class="sticky pt-10 pb-10" />
+    <USeparator class="sticky pt-10 pb-10" />
 
     <h1>Happiness </h1>
     <p>Happiness Level : {{ socialClassPresenter.socialClassStore.requireSocialClass.happinessLevel }}</p>

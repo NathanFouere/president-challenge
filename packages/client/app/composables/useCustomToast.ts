@@ -4,21 +4,21 @@ export const useCustomToast = () => {
   const showSuccess = (title: string) => {
     toast.add({
       title,
-      color: 'green',
+      color: 'success',
     });
   };
 
   const showError = (title: string) => {
     toast.add({
       title,
-      color: 'red',
+      color: 'error',
     });
   };
 
   const showInfo = (title: string) => {
     toast.add({
       title,
-      color: 'green',
+      color: 'info',
     });
   };
 

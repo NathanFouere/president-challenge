@@ -41,11 +41,11 @@ const getStatusColor = (status: GameStatus) => {
     case GameStatus.Active:
       return 'primary';
     case GameStatus.Finished:
-      return 'orange';
+      return 'warning';
     case GameStatus.Defeated:
-      return 'red';
+      return 'error';
     default:
-      return 'indigo';
+      return 'neutral';
   }
 };
 </script>
@@ -53,7 +53,7 @@ const getStatusColor = (status: GameStatus) => {
 <template>
   <UCard
     class="min-h-32"
-    :class="isSelected ? 'ring-gray-300 dark:ring-gray-70' : '' "
+    :class="isSelected ? 'ring-2 ring-accented' : '' "
   >
     <template #header>
       <div class="flex justify-between">

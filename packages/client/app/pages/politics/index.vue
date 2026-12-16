@@ -39,7 +39,7 @@ onMounted(async () => {
     </div>
   </div>
 
-  <UDivider class="sticky pt-10 pb-10" />
+  <USeparator class="sticky pt-10 pb-10" />
 
   <div class="text-center">
     <h1 class="text-center">

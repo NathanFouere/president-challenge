@@ -32,6 +32,6 @@ onMounted(async () => {
     <law-group-accordion-component
       :law-category="lawCategory"
     />
-    <UDivider class="sticky pt-10 pb-10" />
+    <USeparator class="sticky pt-10 pb-10" />
   </div>
 </template>

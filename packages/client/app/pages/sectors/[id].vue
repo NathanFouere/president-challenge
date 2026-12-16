@@ -38,7 +38,7 @@ onMounted(async () => {
       />
     </div>
 
-    <UDivider class="sticky pt-10 pb-10" />
+    <USeparator class="sticky pt-10 pb-10" />
 
     <h2 class="text-center">
       Products
@@ -53,7 +53,7 @@ onMounted(async () => {
       />
     </div>
 
-    <UDivider class="sticky pt-10 pb-10" />
+    <USeparator class="sticky pt-10 pb-10" />
 
     <h2 class="text-center">
       Wealth : {{ sectorPresenter.sectorStore.requireSector.economicalSituation }}
@@ -63,7 +63,7 @@ onMounted(async () => {
       :data="sectorPresenter.sectorStore.requireSector.economicalSituationPerMonthChartData"
     />
 
-    <UDivider class="sticky pt-10 pb-10" />
+    <USeparator class="sticky pt-10 pb-10" />
 
     <h2
       class="text-center"

@@ -29,14 +29,14 @@ const gamePresenter = container.get<GamePresenter>(COMMON_DEPENDANCY_TYPES.GameP
         v-if="gameDefinition.inDevelopment"
         size="sm"
         icon="i-heroicons-x-mark"
-        color="yellow"
+        color="warning"
         class="float-end"
         label="In Development"
       />
     </template>
 
     <LicensedFileComponent :licensed-file="gameDefinition.logo" />
-    <UDivider class="sticky pt-5 pb-5" />
+    <USeparator class="sticky pt-5 pb-5" />
 
     <p>Description : {{ gameDefinition.description }}</p>
     <UButton

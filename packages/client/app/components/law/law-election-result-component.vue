@@ -18,7 +18,7 @@ defineProps<{
     stacked
     :display-legend="false"
   />
-  <UDivider class="sticky pt-10 pb-10" />
+  <USeparator class="sticky pt-10 pb-10" />
   <h1 class="text-center">
     Results in Senate
   </h1>

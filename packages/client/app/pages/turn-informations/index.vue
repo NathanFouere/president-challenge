@@ -62,18 +62,20 @@ onMounted(async () => {
       <UTooltip
         :text="turnInformationsPresenter.turnInformationsStore.getTurnInformations!.canChangeTurnContext"
       >
-        <UButton
-          :loading="turnInformationsPresenter.gameStore.isChangingTurn"
-          :disabled="turnInformationsPresenter.turnInformationsStore.getTurnInformations!.canChangeTurn"
-          @click="turnInformationsPresenter.changeTurn()"
-        >
-          <span v-if="turnInformationsPresenter.gameStore.isChangingTurn && turnInformationsPresenter.turnInformationsStore.getTurnProcessDatas?.message">
-            {{ turnInformationsPresenter.turnInformationsStore.getTurnProcessDatas?.message }}
-          </span>
-          <span v-else>
-            Change turn
-          </span>
-        </UButton>
+        <div class="inline-block">
+          <UButton
+            :loading="turnInformationsPresenter.gameStore.isChangingTurn"
+            :disabled="turnInformationsPresenter.turnInformationsStore.getTurnInformations!.canChangeTurn"
+            @click="turnInformationsPresenter.changeTurn()"
+          >
+            <span v-if="turnInformationsPresenter.gameStore.isChangingTurn && turnInformationsPresenter.turnInformationsStore.getTurnProcessDatas?.message">
+              {{ turnInformationsPresenter.turnInformationsStore.getTurnProcessDatas?.message }}
+            </span>
+            <span v-else>
+              Change turn
+            </span>
+          </UButton>
+        </div>
       </UTooltip>
     </div>
   </div>

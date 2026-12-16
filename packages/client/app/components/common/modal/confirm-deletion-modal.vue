@@ -27,28 +27,30 @@ const handleDelete = () => {
     @click="isOpen = true"
   />
 
-  <UModal v-model="isOpen">
-    <UCard>
-      <template #header>
-        Confirm Deletion
-      </template>
+  <UModal v-model:open="isOpen">
+    <template #content>
+      <UCard>
+        <template #header>
+          Confirm Deletion
+        </template>
 
-      <p>Are you sure you want to delete</p>
+        <p>Are you sure you want to delete</p>
 
-      <template #footer>
-        <div class="flex justify-between items-center">
-          <UButton
-            label="Cancel"
-            @click="closeModal"
-          />
+        <template #footer>
+          <div class="flex justify-between items-center">
+            <UButton
+              label="Cancel"
+              @click="closeModal"
+            />
 
-          <UButton
-            label="Confirm"
-            :loading="isPendingDeletion"
-            @click="handleDelete"
-          />
-        </div>
-      </template>
-    </UCard>
+            <UButton
+              label="Confirm"
+              :loading="isPendingDeletion"
+              @click="handleDelete"
+            />
+          </div>
+        </template>
+      </UCard>
+    </template>
   </UModal>
 </template>

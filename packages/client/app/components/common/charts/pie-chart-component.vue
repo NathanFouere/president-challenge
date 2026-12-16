@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { ChartOptions } from 'chart.js';
 import { defineProps } from 'vue';
 import { Pie } from 'vue-chartjs';
 import type { ChartDataDTO } from '@president-challenge/shared/dist/chart/ChartDataDTO';
@@ -7,7 +8,7 @@ const props = defineProps<{
   data: ChartDataDTO;
 }>();
 
-const options = {
+const options: ChartOptions<'pie'> = {
   responsive: true,
   maintainAspectRatio: true,
   plugins: {
@@ -16,7 +17,7 @@ const options = {
     },
     title: {
       display: !!props.data.title,
-      text: props.data.title,
+      text: props.data.title ?? undefined,
     },
   },
 };

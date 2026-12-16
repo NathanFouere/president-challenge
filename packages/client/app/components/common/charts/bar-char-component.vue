@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { ChartOptions } from 'chart.js';
 import type { ChartDataDTO } from '@president-challenge/shared/dist/chart/ChartDataDTO';
 import { Bar } from 'vue-chartjs';
 
@@ -8,7 +9,7 @@ const props = defineProps<{
   displayLegend: boolean;
 }>();
 
-const chartOptions = ref({
+const chartOptions = ref<ChartOptions<'bar'>>({
   responsive: true,
   maintainAspectRatio: false,
   plugins: {

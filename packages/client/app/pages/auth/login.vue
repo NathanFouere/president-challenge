@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { FormError, FormSubmitEvent } from '@nuxt/ui';
 import container from '../../../config/container';
 import { COMMON_DEPENDANCY_TYPES } from '~~/config/common.types';
 import type { AuthPresenter } from '~/presenters/auth.presenter';
@@ -28,14 +29,14 @@ interface ISubmitData {
 }
 
 const validate = (state: ISubmitData) => {
-  const errors = [];
-  if (!state.email) errors.push({ path: 'email', message: 'Email is required' });
-  if (!state.password) errors.push({ path: 'password', message: 'Password is required' });
+  const errors: FormError[] = [];
+  if (!state.email) errors.push({ name: 'email', message: 'Email is required' });
+  if (!state.password) errors.push({ name: 'password', message: 'Password is required' });
   return errors;
 };
 
-async function onSubmit(data: ISubmitData) {
-  await authPresenter.login(data.email, data.password);
+async function onSubmit(event: FormSubmitEvent<ISubmitData>) {
+  await authPresenter.login(event.data.email, event.data.password);
 }
 
 async function signOut() {
@@ -60,9 +61,9 @@ async function signOut() {
         :fields="fields"
         :validate="validate"
         title="Login"
-        :ui="{ base: 'text-center', footer: 'text-center' }"
+        :ui="{ header: 'text-center', footer: 'text-center' }"
         :loading="authPresenter.loginStore.getIsLogging"
-        :submit-button="{ label: 'Login' }"
+        :submit="{ label: 'Login' }"
         @submit="onSubmit"
       >
         <template #description>
@@ -81,7 +82,7 @@ async function signOut() {
           #validation
         >
           <UAlert
-            color="red"
+            color="error"
             icon="i-heroicons-information-circle-20-solid"
             :title="authPresenter.loginStore.getError"
           />

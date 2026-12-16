@@ -45,7 +45,7 @@ onMounted(async () => {
       class="h-64 w-full"
     />
     <div v-else>
-      <UDivider class="sticky pt-10 pb-10" />
+      <USeparator class="sticky pt-10 pb-10" />
       <h1 class="text-center font-bold">
         Budget :
       </h1>
@@ -57,7 +57,7 @@ onMounted(async () => {
           :budget="budget"
         />
       </div>
-      <UDivider class="sticky pt-10 pb-10" />
+      <USeparator class="sticky pt-10 pb-10" />
       <h1 class="text-center font-bold">
         Taxes :
       </h1>
@@ -70,7 +70,7 @@ onMounted(async () => {
         />
       </div>
     </div>
-    <UDivider class="sticky pt-10 pb-10" />
+    <USeparator class="sticky pt-10 pb-10" />
 
     <USkeleton
       v-if="statePresenter.stateStore.isGettingState || statePresenter.stateStore.hasErrorOnGetState || !statePresenter.stateStore.getState"

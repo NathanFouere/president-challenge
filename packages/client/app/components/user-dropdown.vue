@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { DropdownMenuItem } from '@nuxt/ui';
 import container from '../../config/container';
 import type { AuthPresenter } from '../presenters/auth.presenter';
 import { COMMON_DEPENDANCY_TYPES } from '../../config/common.types';
@@ -9,10 +10,10 @@ const logout = async () => {
   await authPresenter.logout();
 };
 
-const items = computed(() => [
+const items = computed<DropdownMenuItem[][]>(() => [
   [
     {
-      slot: 'account',
+      slot: 'account' as const,
       label: '',
       disabled: true,
     },
@@ -20,40 +21,35 @@ const items = computed(() => [
   [
     {
       label: 'Sign out',
-      icon: 'i-heroicons-arrow-left-on-rectangle',
-      iconClass: authPresenter.logoutStore.isLoggingOut ? 'animate-spin' : '',
-      click: logout,
+      icon: authPresenter.logoutStore.isLoggingOut ? 'i-heroicons-arrow-path' : 'i-heroicons-arrow-left-on-rectangle',
+      onSelect: logout,
     },
   ],
 ]);
 </script>
 
 <template>
-  <UDropdown
-    mode="hover"
+  <UDropdownMenu
     :items="items"
-    :ui="{ width: 'w-full', item: { disabled: 'cursor-text select-text' } }"
-    :popper="{ strategy: 'absolute', placement: 'top' }"
+    :content="{ side: 'top', align: 'start' }"
+    :ui="{ content: 'w-(--reka-dropdown-menu-trigger-width)' }"
     class="w-full"
   >
-    <template #default="{ open }">
-      <UButton
-        color="gray"
-        variant="ghost"
-        class="w-full"
-        :label="authPresenter.userStore.user!.fullName"
-        :class="[open && 'bg-gray-50 dark:bg-gray-800']"
-      />
-    </template>
+    <UButton
+      color="neutral"
+      variant="ghost"
+      class="w-full data-[state=open]:bg-elevated"
+      :label="authPresenter.userStore.user!.fullName"
+    />
     <template #account>
       <div class="text-left">
         <p>
           Signed in as {{ authPresenter.userStore.user!.fullName }}
         </p>
-        <p class="truncate font-medium text-gray-900 dark:text-white">
+        <p class="truncate font-medium text-highlighted">
           {{ authPresenter.userStore.user!.email }}
         </p>
       </div>
     </template>
-  </UDropdown>
+  </UDropdownMenu>
 </template>

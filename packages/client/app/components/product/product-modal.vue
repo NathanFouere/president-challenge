@@ -30,55 +30,57 @@ watch(
     @click="isOpen = true"
   />
 
-  <UModal v-model="isOpen">
-    <UCard>
-      <template #header>
-        <div class="flex justify-between items-center">
-          <p>
-            <USkeleton
-              v-if="productPresenter.productStore.isGettingProduct"
-              class="h-6 w-40"
-            />
-            <span v-else>{{ productPresenter.productStore.requireProduct.name }}</span>
-          </p>
-          <UIcon
-            name="i-heroicons-x-mark"
-            @click="isOpen = false"
-          />
-        </div>
-      </template>
-
-      <div v-if="productPresenter.productStore.isGettingProduct">
-        <USkeleton class="h-24 w-full mb-4" />
-        <USkeleton class="h-6 w-1/2 mb-2" />
-        <USkeleton class="h-6 w-1/3" />
-      </div>
-      <div v-else>
-        <LicensedFileComponent
-          :licensed-file="productPresenter.productStore.getProduct!.licensedFile"
-        />
-      </div>
-
-      <template #footer>
-        <div>
-          <p v-if="productPresenter.productStore.isGettingProduct">
-            <USkeleton class="h-6 w-1/3 mb-2" />
-            <USkeleton class="h-6 w-1/3" />
-          </p>
-          <div v-else>
+  <UModal v-model:open="isOpen">
+    <template #content>
+      <UCard>
+        <template #header>
+          <div class="flex justify-between items-center">
             <p>
-              Price: {{ productPresenter.productStore.requireProduct.price }}
+              <USkeleton
+                v-if="productPresenter.productStore.isGettingProduct"
+                class="h-6 w-40"
+              />
+              <span v-else>{{ productPresenter.productStore.requireProduct.name }}</span>
             </p>
-            <p>
-              Cost of production: {{ productPresenter.productStore.requireProduct.costOfProduction }}
-            </p>
-            <br>
-            <LineChartComponent
-              :data="productPresenter.productStore.getProduct!.pricePerMonthChartData"
+            <UIcon
+              name="i-heroicons-x-mark"
+              @click="isOpen = false"
             />
           </div>
+        </template>
+
+        <div v-if="productPresenter.productStore.isGettingProduct">
+          <USkeleton class="h-24 w-full mb-4" />
+          <USkeleton class="h-6 w-1/2 mb-2" />
+          <USkeleton class="h-6 w-1/3" />
         </div>
-      </template>
-    </UCard>
+        <div v-else>
+          <LicensedFileComponent
+            :licensed-file="productPresenter.productStore.getProduct!.licensedFile"
+          />
+        </div>
+
+        <template #footer>
+          <div>
+            <p v-if="productPresenter.productStore.isGettingProduct">
+              <USkeleton class="h-6 w-1/3 mb-2" />
+              <USkeleton class="h-6 w-1/3" />
+            </p>
+            <div v-else>
+              <p>
+                Price: {{ productPresenter.productStore.requireProduct.price }}
+              </p>
+              <p>
+                Cost of production: {{ productPresenter.productStore.requireProduct.costOfProduction }}
+              </p>
+              <br>
+              <LineChartComponent
+                :data="productPresenter.productStore.getProduct!.pricePerMonthChartData"
+              />
+            </div>
+          </div>
+        </template>
+      </UCard>
+    </template>
   </UModal>
 </template>

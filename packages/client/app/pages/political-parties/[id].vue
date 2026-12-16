@@ -45,7 +45,7 @@ onMounted(async () => {
       Description : {{ politicalPartyPresenter.politicalPartyStore.getPoliticalParty.description }}
     </p>
 
-    <UDivider class="sticky pt-10 pb-10" />
+    <USeparator class="sticky pt-10 pb-10" />
 
     <h1 class="font-bold">
       Happiness

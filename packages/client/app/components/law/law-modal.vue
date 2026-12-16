@@ -51,56 +51,59 @@ watch(
   />
 
   <UModal
-    v-model="isOpen"
+    v-model:open="isOpen"
   >
-    <UCard class="inline-block">
-      <USkeleton
-        v-if="lawPresenter.lawStore.isGettingLaw || !lawPresenter.lawStore.hasLaw"
-        class="w-full h-64 "
-      />
-      <template #header>
+    <template #content>
+      <UCard class="inline-block">
+        <USkeleton
+          v-if="lawPresenter.lawStore.isGettingLaw || !lawPresenter.lawStore.hasLaw"
+          class="w-full h-64 "
+        />
+        <template #header>
+          <USkeleton
+            v-if="lawPresenter.lawStore.isGettingLaw || !lawPresenter.lawStore.hasLaw"
+            class="w-full h-64 "
+          />
+          <div v-else>
+            <p>{{ lawPresenter.lawStore.requireLaw.name }}</p>
+            <p>Political Weight required : {{ lawPresenter.lawStore.requireLaw.politicalWeightRequired }}</p>
+          </div>
+        </template>
+
         <USkeleton
           v-if="lawPresenter.lawStore.isGettingLaw || !lawPresenter.lawStore.hasLaw"
           class="w-full h-64 "
         />
         <div v-else>
-          <p>{{ lawPresenter.lawStore.requireLaw.name }}</p>
-          <p>Political Weight required : {{ lawPresenter.lawStore.requireLaw.politicalWeightRequired }}</p>
-        </div>
-      </template>
-
-      <USkeleton
-        v-if="lawPresenter.lawStore.isGettingLaw || !lawPresenter.lawStore.hasLaw"
-        class="w-full h-64 "
-      />
-      <div v-else>
-        <p>{{ lawPresenter.lawStore.requireLaw.description }}</p>
-        <UDivider class="sticky pt-10 pb-10" />
-        <law-election-results-component
-          v-if="lawPresenter.lawStore.requireLaw.voteResultsDatas.length"
-          :vote-results-datas="lawPresenter.lawStore.requireLaw.voteResultsDatas"
-        />
-      </div>
-
-      <template #footer>
-        <USkeleton
-          v-if="lawPresenter.lawStore.isGettingLaw || !lawPresenter.lawStore.hasLaw"
-          class="w-full h-64 "
-        />
-        <UTooltip
-          v-else
-          class="align-baseline"
-          :text="tooltip"
-        >
-          <UButton
-            class="align-baseline"
-            :label="alreadyVoted ? 'Already voted' : 'Vote for'"
-            :disabled="lawPresenter.lawStore.requireLaw.voted || lawPresenter.lawStore.requireLaw.alreadyVotedForThisTurn || lawPresenter.lawStore.requireLaw.superiorToAvailablePoliticalWeight"
-            :loading="lawPresenter.lawStore.isVotingLaw"
-            @click="lawPresenter.voteLaw(props.lawId)"
+          <p>{{ lawPresenter.lawStore.requireLaw.description }}</p>
+          <USeparator class="sticky pt-10 pb-10" />
+          <law-election-results-component
+            v-if="lawPresenter.lawStore.requireLaw.voteResultsDatas.length"
+            :vote-results-datas="lawPresenter.lawStore.requireLaw.voteResultsDatas"
           />
-        </UTooltip>
-      </template>
-    </UCard>
+        </div>
+
+        <template #footer>
+          <USkeleton
+            v-if="lawPresenter.lawStore.isGettingLaw || !lawPresenter.lawStore.hasLaw"
+            class="w-full h-64 "
+          />
+          <UTooltip
+            v-else
+            :text="tooltip"
+          >
+            <div class="inline-block align-baseline">
+              <UButton
+                class="align-baseline"
+                :label="alreadyVoted ? 'Already voted' : 'Vote for'"
+                :disabled="lawPresenter.lawStore.requireLaw.voted || lawPresenter.lawStore.requireLaw.alreadyVotedForThisTurn || lawPresenter.lawStore.requireLaw.superiorToAvailablePoliticalWeight"
+                :loading="lawPresenter.lawStore.isVotingLaw"
+                @click="lawPresenter.voteLaw(props.lawId)"
+              />
+            </div>
+          </UTooltip>
+        </template>
+      </UCard>
+    </template>
   </UModal>
 </template>

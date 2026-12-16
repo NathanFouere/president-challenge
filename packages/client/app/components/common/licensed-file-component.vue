@@ -7,13 +7,8 @@ defineProps<{
 </script>
 
 <template>
-  <UTooltip
-    class="flex justify-center items-center"
-    :ui="{
-      item: 'basis-full',
-    }"
-  >
-    <template #text>
+  <UTooltip>
+    <template #content>
       <div>
         <p> {{ licensedFile.title }}</p>
         <p
@@ -34,10 +29,12 @@ defineProps<{
       </div>
     </template>
 
-    <img
-      class="h-80"
-      :src="licensedFile.url"
-      :alt="licensedFile.title"
-    >
+    <div class="flex justify-center items-center">
+      <img
+        class="h-80"
+        :src="licensedFile.url"
+        :alt="licensedFile.title"
+      >
+    </div>
   </UTooltip>
 </template>

@@ -9,8 +9,8 @@ import type { TurnInformationsPresenter } from '../turn-informations/turn-inform
 @injectable()
 export class EventPresenter {
   constructor(
-      @inject(COMMON_DEPENDANCY_TYPES.TurnInformationsPresenter)
-      private readonly turnInformationsPresenter: TurnInformationsPresenter,
+    @inject(COMMON_DEPENDANCY_TYPES.TurnInformationsPresenter)
+    private readonly turnInformationsPresenter: TurnInformationsPresenter,
   ) {
   }
 

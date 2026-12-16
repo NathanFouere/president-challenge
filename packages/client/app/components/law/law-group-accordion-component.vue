@@ -21,7 +21,7 @@ const items = computed(() =>
     :key="lawCategory.id"
     :items="items"
   >
-    <template #item="{ item }">
+    <template #body="{ item }">
       <law-accordion-item-component :rows="item.laws" />
     </template>
   </UAccordion>

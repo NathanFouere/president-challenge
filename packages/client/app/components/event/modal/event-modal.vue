@@ -48,61 +48,62 @@ const getChoiceIcon = (choice: ChoiceDto) => {
   />
 
   <UModal
-    v-model="isOpen"
-    :ui="{ width: 'md:max-w-4xl' }"
+    v-model:open="isOpen"
+    :ui="{ content: 'sm:max-w-4xl' }"
   >
-    <UCard>
-      <template #header>
-        <div class="flex justify-between items-center">
-          <USkeleton
-            v-if="eventPresenter.eventStore.isGettingEvent"
-            width="150px"
-            height="24px"
-          />
-          <p v-else>
-            {{ eventPresenter.eventStore.requireCurrentEvent.title }}
-          </p>
-          <UIcon
-            name="i-heroicons-x-mark"
-            @click="isOpen = false"
-          />
-        </div>
-      </template>
+    <template #content>
+      <UCard>
+        <template #header>
+          <div class="flex justify-between items-center">
+            <USkeleton
+              v-if="eventPresenter.eventStore.isGettingEvent"
+              class="h-6 w-[150px]"
+            />
+            <p v-else>
+              {{ eventPresenter.eventStore.requireCurrentEvent.title }}
+            </p>
+            <UIcon
+              name="i-heroicons-x-mark"
+              @click="isOpen = false"
+            />
+          </div>
+        </template>
 
-      <template #default>
-        <div v-if="eventPresenter.eventStore.isGettingEvent">
-          <USkeleton class="h-64 w-full mb-4" />
-          <USkeleton class="h-64 w-full mb-4" />
-          <USkeleton class="h-24 w-full mb-4" />
-        </div>
-        <div v-else>
-          <licensed-files-component :licensed-files="eventPresenter.eventStore.requireCurrentEvent.licensedFiles" />
-          <br>
-          <p>{{ eventPresenter.eventStore.requireCurrentEvent.text }}</p>
-          <br>
-          <election-results-component
-            v-if="eventPresenter.eventStore.requireCurrentEvent.electionResults"
-            :election-results="eventPresenter.eventStore.requireCurrentEvent.electionResults"
-          />
-        </div>
-      </template>
+        <template #default>
+          <div v-if="eventPresenter.eventStore.isGettingEvent">
+            <USkeleton class="h-64 w-full mb-4" />
+            <USkeleton class="h-64 w-full mb-4" />
+            <USkeleton class="h-24 w-full mb-4" />
+          </div>
+          <div v-else>
+            <licensed-files-component :licensed-files="eventPresenter.eventStore.requireCurrentEvent.licensedFiles" />
+            <br>
+            <p>{{ eventPresenter.eventStore.requireCurrentEvent.text }}</p>
+            <br>
+            <election-results-component
+              v-if="eventPresenter.eventStore.requireCurrentEvent.electionResults"
+              :election-results="eventPresenter.eventStore.requireCurrentEvent.electionResults"
+            />
+          </div>
+        </template>
 
-      <template
-        v-if="!eventPresenter.eventStore.isGettingEvent && eventPresenter.eventStore.requireCurrentEvent.choices.length > 0"
-        #footer
-      >
-        <div class="flex justify-between items-center">
-          <UButton
-            v-for="choice in eventPresenter.eventStore.requireCurrentEvent.choices"
-            :key="choice.id"
-            :icon="getChoiceIcon(choice)"
-            :disabled="choice.status != 'available'"
-            :label="choice.text"
-            :loading="eventPresenter.eventStore.getLoadingChoice === choice.id"
-            @click="eventPresenter.chooseChoice(eventId, choice.id)"
-          />
-        </div>
-      </template>
-    </UCard>
+        <template
+          v-if="!eventPresenter.eventStore.isGettingEvent && eventPresenter.eventStore.requireCurrentEvent.choices.length > 0"
+          #footer
+        >
+          <div class="flex justify-between items-center">
+            <UButton
+              v-for="choice in eventPresenter.eventStore.requireCurrentEvent.choices"
+              :key="choice.id"
+              :icon="getChoiceIcon(choice)"
+              :disabled="choice.status != 'available'"
+              :label="choice.text"
+              :loading="eventPresenter.eventStore.getLoadingChoice === choice.id"
+              @click="eventPresenter.chooseChoice(eventId, choice.id)"
+            />
+          </div>
+        </template>
+      </UCard>
+    </template>
   </UModal>
 </template>

@@ -16,13 +16,8 @@ defineProps<{
     class="rounded-lg overflow-hidden"
     arrows
   >
-    <UTooltip
-      class="flex justify-center items-center w-full h-full"
-      :ui="{
-        base: 'h-full w-full flex justify-center items-center',
-      }"
-    >
-      <template #text>
+    <UTooltip>
+      <template #content>
         <div>
           <p>{{ item.title }}</p>
           <p v-if="item.source">
@@ -37,11 +32,13 @@ defineProps<{
         </div>
       </template>
 
-      <img
-        draggable="false"
-        :src="item.url"
-        :alt="item.title"
-      >
+      <div class="flex justify-center items-center w-full h-full">
+        <img
+          draggable="false"
+          :src="item.url"
+          :alt="item.title"
+        >
+      </div>
     </UTooltip>
   </UCarousel>
 </template>

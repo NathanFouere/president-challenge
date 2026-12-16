@@ -59,28 +59,29 @@ const links = computed(() => [
 </script>
 
 <template>
-  <UDashboardLayout class="w-full">
-    <UDashboardPanel
-      :resizable="{ min: 200, max: 300 }"
+  <UDashboardGroup unit="px">
+    <UDashboardSidebar
       collapsible
+      resizable
+      :min-size="200"
+      :default-size="240"
+      :max-size="300"
     >
-      <UDashboardSidebar>
-        <template #header>
-          <UDashboardSidebarLinks :links="links" />
-        </template>
-        <UDivider class="sticky bottom-0" />
-        <template #footer>
-          <UserDropdown v-if="userStore.connectedUser" />
-        </template>
-      </UDashboardSidebar>
-    </UDashboardPanel>
+      <template #default="{ collapsed }">
+        <UNavigationMenu
+          :items="links"
+          :collapsed="collapsed"
+          orientation="vertical"
+        />
+      </template>
+      <template #footer>
+        <UserDropdown v-if="userStore.connectedUser" />
+      </template>
+    </UDashboardSidebar>
 
-    <UDashboardPage class="overflow-auto flex-1">
-      <UDashboardPanel class="flex flex-1">
-        <UDashboardNavbar>
-          <template #left>
-            {{ pageTitle.title.value }}
-          </template>
+    <UDashboardPanel>
+      <template #header>
+        <UDashboardNavbar :title="pageTitle.title.value">
           <template
             v-if="gameStore.hasSelectedGame && router.currentRoute.value.name !== 'games'"
             #right
@@ -96,11 +97,10 @@ const links = computed(() => [
             />
           </template>
         </UDashboardNavbar>
-        <div class="p-2.5">
-          <NuxtPage />
-        </div>
-        <UNotifications />
-      </UDashboardPanel>
-    </UDashboardPage>
-  </UDashboardLayout>
+      </template>
+      <template #body>
+        <slot />
+      </template>
+    </UDashboardPanel>
+  </UDashboardGroup>
 </template>
