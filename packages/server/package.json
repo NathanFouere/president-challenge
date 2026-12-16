@@ -93,7 +93,6 @@
     "@aws-sdk/s3-request-presigner": "^3.1191.0",
     "@google-cloud/storage": "^7.22.0",
     "@president-challenge/shared": "workspace:*",
-    "@tiptap/extension-horizontal-rule": "2.1.13",
     "@vinejs/vine": "^4.4.0",
     "edge.js": "^6.5.3",
     "luxon": "^3.5.0",
