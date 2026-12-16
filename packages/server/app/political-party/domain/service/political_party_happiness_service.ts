@@ -9,7 +9,7 @@ import SocialClassesAverageHappinessCalculatorService
 import {
   aPoliticalPartyHappinessModifier,
 } from '#political-party/application/builders/political_party_happiness_modifier_builder';
-import politicalPartySocialClassHappiness from '#game-config/political-party/political-party-social-class-happiness-modifier.json' assert { type: 'json' };
+import politicalPartySocialClassHappiness from '#game-config/political-party/political-party-social-class-happiness-modifier.json' with { type: 'json' };
 import type SocialClass from '#social-class/domain/models/social_class';
 
 @inject()

@@ -1,22 +1,8 @@
 {
   "extends": "@adonisjs/tsconfig/tsconfig.app.json",
-  "include": [
-    "**/*",
-  ],
-  "exclude": [
-    "node_modules",
-    "build"
-  ],
   "compilerOptions": {
-    "outDir": "build",
     "rootDir": "./",
-    "baseUrl": "./",
-    "sourceMap": true,
-    "moduleResolution": "nodenext",
-    "resolveJsonModule": true,
-    "esModuleInterop": true,
-    "paths": {
-      "#game-config/*": ["./game-config/*"],
-    }
+    "outDir": "./build",
+    "resolveJsonModule": true
   }
 }

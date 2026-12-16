@@ -22,6 +22,7 @@
     "package.json"
   ],
   "imports": {
+    "#generated/*": "./.adonisjs/server/*.js",
     "#common/*": "./app/common/*.js",
     "#budget/*": "./app/budget/*.js",
     "#law/*": "./app/law/*.js",

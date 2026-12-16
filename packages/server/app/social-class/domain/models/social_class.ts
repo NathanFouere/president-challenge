@@ -13,7 +13,7 @@ import SocialClassDefinition from '#social-class/domain/models/social_class_defi
 import { TimeStampedModel } from '#common/model/timestamped_model';
 import { HappinessLevel } from '#social-class/domain/models/happiness_level';
 import type PoliticalParty from '#political-party/domain/models/political_party';
-import socialClassDefaultVoteRatioForPoliticalAffiliationConfig from '#game-config/political-party/social_class_default_vote_ratio_for_political_party_config.json' assert { type: 'json' };
+import socialClassDefaultVoteRatioForPoliticalAffiliationConfig from '#game-config/political-party/social_class_default_vote_ratio_for_political_party_config.json' with { type: 'json' };
 
 export default class SocialClass extends TimeStampedModel {
   @column({ isPrimary: true })

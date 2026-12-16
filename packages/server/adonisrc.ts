@@ -1,6 +1,16 @@
 import { defineConfig } from '@adonisjs/core/app';
+import { indexEntities } from '@adonisjs/core/generators';
 
 export default defineConfig({
+  /*
+  |--------------------------------------------------------------------------
+  | Assembler hooks
+  |--------------------------------------------------------------------------
+  */
+  hooks: {
+    init: [indexEntities()],
+  },
+
   /*
   |--------------------------------------------------------------------------
   | Commands
@@ -89,12 +99,12 @@ export default defineConfig({
   tests: {
     suites: [
       {
-        files: ['tests/unit/**/*.spec(.ts|.js)'],
+        files: ['tests/unit/**/*.spec.{ts,js}'],
         name: 'unit',
         timeout: 2000,
       },
       {
-        files: ['tests/functional/**/*.spec(.ts|.js)'],
+        files: ['tests/functional/**/*.spec.{ts,js}'],
         name: 'functional',
         timeout: 30000,
       },
@@ -104,6 +114,4 @@ export default defineConfig({
   metaFiles: [
     '.env.test',
   ],
-
-  assetsBundler: false,
 });
