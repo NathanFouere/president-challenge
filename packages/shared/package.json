@@ -3,14 +3,18 @@
   "version": "1.0.0",
   "type": "module",
   "description": "",
+  "files": [
+    "dist"
+  ],
   "scripts": {
     "build": "tsc --build --force",
+    "prepare": "tsc --build --force",
     "type-check": "tsc --noEmit"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "devDependencies": {
-    "typescript": "~5.6.3"
+    "typescript": "~5.9.3"
   }
 }

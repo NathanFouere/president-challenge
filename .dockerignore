@@ -1,0 +1,13 @@
+# Dependencies and build outputs are produced inside the image.
+.git
+**/node_modules
+packages/shared/dist
+packages/shared/tsconfig.tsbuildinfo
+packages/server/build
+packages/server/.adonisjs
+packages/client/.nuxt
+packages/client/.output
+
+# Runtime configuration comes from the Helm chart (ConfigMap / env), never baked into the image.
+**/.env
+**/.env.*
