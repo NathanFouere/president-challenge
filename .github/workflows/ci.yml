@@ -30,8 +30,6 @@ jobs:
 
       - name: Build packages
         run: pnpm run build
-        env:
-          NUXT_UI_PRO_LICENSE: ${{ secrets.NUXT_UI_PRO_LICENSE }}
 
       - name: Type Check
         run: pnpm run typecheck
@@ -78,8 +76,6 @@ jobs:
           push: true
           tags: ${{ steps.meta-server.outputs.tags }}
           labels: ${{ steps.meta-server.outputs.labels }}
-          build-args: |
-            NUXT_UI_PRO_LICENSE=${{ secrets.NUXT_UI_PRO_LICENSE }}
 
       - name: Extract metadata (tags, labels) for Docker (Client)
         id: meta-client
@@ -98,7 +94,6 @@ jobs:
           tags: ${{ steps.meta-client.outputs.tags }}
           labels: ${{ steps.meta-client.outputs.labels }}
           build-args: |
-            NUXT_UI_PRO_LICENSE=${{ secrets.NUXT_UI_PRO_LICENSE }}
             NUXT_PUBLIC_BASE_URL_PROXY_SERVER=${{ secrets.URL_BACKEND }}
 
       - name: Generate artifact attestation (Server)
