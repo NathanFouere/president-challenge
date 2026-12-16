@@ -31,7 +31,6 @@ The project is designed following **Domain-Driven Design (DDD)** principles.
 ### DevOps
 
 - **Docker**
-- **Docker Compose**
 - **GitHub Actions**
 - **Helm** (Kubernetes)
 - **Traefik**
