@@ -1,6 +1,6 @@
 #https://pnpm.io/docker#example-2-build-multiple-docker-images-in-a-monorepo
 
-FROM node:20.16.0-alpine AS base
+FROM node:24-alpine AS base
 ENV PNPM_HOME="/pnpm"
 ENV PATH="$PNPM_HOME:$PATH"
 RUN npm install -g pnpm@10.4.1

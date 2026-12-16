@@ -13,13 +13,13 @@
       perSystem = { config, self', inputs', pkgs, system, ... }: {
         devShells.ci = pkgs.mkShell {
           packages = with pkgs; [
-            nodejs_20
+            nodejs_24
             pnpm
           ];
         };
         devShells.default = pkgs.mkShell {
           packages = with pkgs; [
-            nodejs_20
+            nodejs_24
             pnpm
             ansible
           ];
