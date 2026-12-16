@@ -1,6 +1,56 @@
 // @ts-check
 import { createConfigForNuxt } from '@nuxt/eslint-config/flat';
 
+/**
+ * Comments kept by `local/no-comments`: tooling directives that change how
+ * code is linted or type-checked, not documentation.
+ */
+const DIRECTIVE_COMMENT = /^\s*(?:eslint-|eslint\s|@ts-|global\s|globals\s|prettier-ignore|<reference\s|c8\s|istanbul\s)/;
+
+/** @type {import('eslint').ESLint.Plugin} */
+const localPlugin = {
+  rules: {
+    'no-comments': {
+      meta: {
+        type: 'suggestion',
+        fixable: 'code',
+        docs: { description: 'Disallow comments (tooling directives excepted), with autofix' },
+        messages: { noComments: 'Comments are not allowed in the backend.' },
+        schema: [],
+      },
+      create(context) {
+        const sourceCode = context.sourceCode;
+        const text = sourceCode.getText();
+
+        return {
+          Program() {
+            for (const comment of sourceCode.getAllComments()) {
+              if (comment.type === 'Shebang' || DIRECTIVE_COMMENT.test(comment.value)) {
+                continue;
+              }
+
+              const [start, end] = /** @type {[number, number]} */ (comment.range);
+              const lineStart = text.lastIndexOf('\n', start - 1) + 1;
+              const newline = text.indexOf('\n', end);
+              const lineEnd = newline === -1 ? text.length : newline;
+              const aloneOnItsLines = text.slice(lineStart, start).trim() === ''
+                && text.slice(end, lineEnd).trim() === '';
+
+              context.report({
+                loc: /** @type {import('estree').SourceLocation} */ (comment.loc),
+                messageId: 'noComments',
+                fix: fixer => aloneOnItsLines
+                  ? fixer.removeRange([lineStart, newline === -1 ? lineEnd : newline + 1])
+                  : fixer.removeRange([text.slice(lineStart, start).trimEnd().length + lineStart, end]),
+              });
+            }
+          },
+        };
+      },
+    },
+  },
+};
+
 export default createConfigForNuxt({
   features: {
     stylistic: {
@@ -51,6 +101,13 @@ export default createConfigForNuxt({
     files: ['**/*.vue'],
     rules: {
       'vue/multi-word-component-names': 'off',
+    },
+  },
+  {
+    files: ['packages/server/**/*.ts', 'packages/server/**/*.js'],
+    plugins: { local: localPlugin },
+    rules: {
+      'local/no-comments': 'error',
     },
   },
 );

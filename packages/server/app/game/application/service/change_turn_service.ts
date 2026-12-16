@@ -24,7 +24,6 @@ export default class ChangeTurnService {
 
   public async changeTurn(game: Game): Promise<Game> {
     try {
-      // TODO => faire de la refacto pour tout regrouper dans pipeline et bouger le gameTurnProcessStream
       const gameTurnProcessStreamData: GameTurnProcessStreamData = {
         message: 'Starting turn',
       };

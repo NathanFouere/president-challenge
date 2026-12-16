@@ -11,7 +11,6 @@ import type PoliticalAffiliationChoiceHappinessEffect
 import type ChoiceDefinition from '#event/domain/models/choice_definition';
 
 export default class PoliticalPartyHappinessModifierFactory {
-  // TODO => colors should be places in the dto factory
   readonly taxHappinessModifierColor = 'red';
   readonly choiceHappinessModifierColor = 'blue';
 

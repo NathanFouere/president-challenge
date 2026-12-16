@@ -19,7 +19,6 @@ export default class extends BaseSchema {
           'Working Class',
         ])
         .notNullable();
-      // TODO => moove to sector_definition
       table.enum('sector_type',
         [
           SectorTypes.Service,

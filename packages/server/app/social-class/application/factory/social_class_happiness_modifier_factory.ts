@@ -10,7 +10,6 @@ import type ChoiceDefinition from '#event/domain/models/choice_definition';
 import type SocialClassTypeChoiceHappinessEffect from '#social-class/domain/models/social_class_type_choice_happiness_effect';
 
 export default class SocialClassHappinessModifierFactory {
-  // TODO => colors should be places in the dto factory
   readonly taxHappinessModifierColor = 'red';
   readonly choiceHappinessModifierColor = 'blue';
   readonly economicalSituationHappinessModifierColor = 'blue';

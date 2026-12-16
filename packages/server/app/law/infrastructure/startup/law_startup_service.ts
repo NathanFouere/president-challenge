@@ -35,13 +35,12 @@ export default class LawStartupService implements StartupProcessorStep {
     );
     const laws = [];
     for (const lawDefinition of lawDefinitions) {
-      // Todo => ajouter factory
       const law
-      = aLaw()
-        .withGameId(gameId)
-        .withLawDefinitionId(lawDefinition.id)
-        .withVoted(lawDefinition.votedByDefault)
-        .build();
+        = aLaw()
+          .withGameId(gameId)
+          .withLawDefinitionId(lawDefinition.id)
+          .withVoted(lawDefinition.votedByDefault)
+          .build();
       laws.push(law);
     }
     await this.lawRepository.saveMany(laws);

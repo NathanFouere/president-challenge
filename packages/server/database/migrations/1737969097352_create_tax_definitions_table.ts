@@ -11,7 +11,6 @@ export default class extends BaseSchema {
       table.text('description').notNullable();
       table.enum('type', [TaxType.WEALTH]).notNullable();
 
-      // TODO => ajouter limite car level est issus d'une enum
       table.integer('default_level').notNullable();
       table.float('default_rate').notNullable();
       table.string('color').notNullable();

@@ -11,7 +11,6 @@ export default class extends BaseSchema {
       table.string('name').notNullable();
       table.string('description').notNullable();
       table.string('color').notNullable();
-      // TODO => ajouter limite car level est issus d'une enum
       table.integer('default_level').notNullable();
       table.enum('type', [
         BudgetType.DEFENSE,

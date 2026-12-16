@@ -66,7 +66,6 @@ export default class State extends TimeStampedModel {
     const financialFlows = [];
     for (const budget of this.budgets) {
       totalBudgetsCosts -= budget.level;
-      // TODO => moove to factory, nothing to do here
       financialFlows.push(aStateFinancialFlow()
         .withAmount(-budget.level)
         .withTurn(turn)

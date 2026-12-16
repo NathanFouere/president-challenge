@@ -16,7 +16,7 @@ export default class GetTemporaryHappinessModifiersOfGameForTurnQueryHandler imp
         .where('political_parties.game_id', query.gameId)
         .where('type', HappinessModifierType.TEMPORARY)
         .where('duration', '>', 0)
-        .select('political_party_happiness_modifiers.*') // Sélectionne uniquement les colonnes de cette table
+        .select('political_party_happiness_modifiers.*')
         .preload('politicalParty')
         .exec(),
       SocialClassHappinessModifier
@@ -25,7 +25,7 @@ export default class GetTemporaryHappinessModifiersOfGameForTurnQueryHandler imp
         .where('social_classes.game_id', query.gameId)
         .where('social_class_happiness_modifiers.type', HappinessModifierType.TEMPORARY)
         .where('duration', '>', 0)
-        .select('social_class_happiness_modifiers.*') // Sélectionne uniquement les colonnes de cette table
+        .select('social_class_happiness_modifiers.*')
         .preload('socialClass')
         .exec(),
     ]);

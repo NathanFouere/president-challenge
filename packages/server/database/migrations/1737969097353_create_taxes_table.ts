@@ -12,7 +12,6 @@ export default class extends BaseSchema {
         .references('id')
         .inTable('games')
         .onDelete('CASCADE').notNullable();
-      // TODO => ajouter limite car level est issus d'une enum
       table.integer('level').notNullable();
       table.float('rate').notNullable();
       table.integer('state_id').unsigned().references('id').inTable('states').onDelete('CASCADE');

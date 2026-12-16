@@ -4,10 +4,6 @@ import env from '#start/env';
 const driveConfig = defineConfig({
   default: 's3',
 
-  /**
-   * The services object can be used to configure multiple file system
-   * services each using the same or a different driver.
-   */
   services: {
     s3: services.s3({
       forcePathStyle: true,

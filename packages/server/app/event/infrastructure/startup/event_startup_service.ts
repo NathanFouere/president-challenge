@@ -53,7 +53,6 @@ export class EventStartupService implements StartupProcessorStep {
     }
     await this.eventRepository.createMany(events);
 
-    // TODO => could be improved
     const choices = [];
     for (const choiceDefinition of choiceDefinitions) {
       const choiceEventId = events.find(event => event.definitionId === choiceDefinition.eventDefinitionId)!.id;

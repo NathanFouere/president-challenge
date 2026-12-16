@@ -125,25 +125,17 @@ export default class SocialClass extends TimeStampedModel {
 
   public getVotesOfSocialClassForPoliticalParty(politicalParty: PoliticalParty): number {
     const defaultRatio = socialClassDefaultVoteRatioForPoliticalAffiliationConfig[this.definition.type][politicalParty.definition.affiliation];
-    // Niveau de bonheur normalisé entre -2 et +2 (par rapport au neutre)
-    const normalizedHappiness = this.getHappinessLevel() - HappinessLevel.NEUTRAL; // -2 à +2
+    const normalizedHappiness = this.getHappinessLevel() - HappinessLevel.NEUTRAL;
 
     let votingRatio: number;
 
     if (politicalParty.inPower) {
-      // Si le parti est au pouvoir:
-      // - Les gens heureux (+) votent davantage pour lui
-      // - Les gens mécontents (-) votent moins pour lui
       votingRatio = defaultRatio * (1 + 0.3 * normalizedHappiness);
     }
     else {
-      // Si le parti n'est pas au pouvoir:
-      // - Les gens heureux (+) votent moins pour lui
-      // - Les gens mécontents (-) votent davantage pour lui
       votingRatio = defaultRatio * (1 - 0.2 * normalizedHappiness);
     }
 
-    // Limiter la variation pour éviter des valeurs extrêmes
     votingRatio = Math.max(defaultRatio * 0.2, Math.min(defaultRatio * 2.5, votingRatio));
 
     return this.definition.population * votingRatio;

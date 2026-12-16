@@ -1,8 +1,6 @@
 import router from '@adonisjs/core/services/router';
 import { middleware } from '#start/kernel';
 
-/* LEGISLATURE */
-
 const GetSenateController = () => import('#legislature/infrastructure/controllers/get_senate_controller');
 const GetParliamentController = () => import('#legislature/infrastructure/controllers/get_parliament_controller');
 const GetLawCategoriesController = () => import('#law/infrastructure/controllers/get_law_categories_controller');

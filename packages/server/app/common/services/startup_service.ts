@@ -16,7 +16,7 @@ export class StartupService {
     }
     catch (error) {
       console.error(error);
-      throw new Error('Failed to initialize game');
+      throw new Error('Failed to initialize game', { cause: error });
     }
   }
 }

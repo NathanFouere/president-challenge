@@ -23,7 +23,6 @@ export default class StateStartupService implements StartupProcessorStep {
       new GetStateDefinitionByGameDefinitionQuery(gameDefinitionIdentifier),
     );
 
-    // TODO => mettre dans factory
     const state = aState()
       .withEconomicalSituation(stateDefinition.defaultEconomicalSituation)
       .withGameId(gameId)

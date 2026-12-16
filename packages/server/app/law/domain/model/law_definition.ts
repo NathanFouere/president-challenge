@@ -45,28 +45,21 @@ export default class LawDefinition extends TimeStampedModel {
   @column()
   declare order: number;
 
-  // TODO => those attributes should be moved in separate tables
-  // Simulates a SingleInheritance
   @column()
   declare budgetTypeToChange?: BudgetType;
 
-  // Simulates a SingleInheritance
   @column()
   declare budgetLevelToChange?: BudgetLevel;
 
-  // Simulates a SingleInheritance
   @column()
   declare sectorTypeToChange?: SectorTypes;
 
-  // Simulates a SingleInheritance
   @column()
   declare sectorOwnershipTypeToChange?: SectorOwnershipType;
 
-  // Simulates a SingleInheritance
   @column()
   declare taxTypeToChange?: TaxType;
 
-  // Simulates a SingleInheritance
   @column()
   declare taxLevelToChange?: TaxLevel;
 
